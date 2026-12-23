@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,7 +26,9 @@ public class Pasaporte {
     @Column(name = "pasa_fecha_emision")
     private LocalDate fechaEmision;
 
-    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}) //En cascada va a persistir la persona
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY) //En cascada va a persistir la persona
+                                                                                            //EAGER: Siempre trae la relacion, es la por defecto. 
+                                                                                            //LAZY: No trae la relacion, trae la relacion solo cuando se la llama
     @JoinColumn(name = "pasa_id_persona") // Nombre de la columna que representa la relación
     private Persona persona; // Relación con la entidad Persona
 
@@ -64,7 +67,7 @@ public class Pasaporte {
 
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + ", persona=" + persona
+        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision
                 + "]";
     }
 
