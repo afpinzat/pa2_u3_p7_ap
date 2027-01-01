@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,7 +31,8 @@ public class Matricula {
     @Column(name = "mat_estado")
     private String estado;
 
-    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }) // En cascada va a persistir la persona
+    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY) // En cascada va a persistir
+                                                                                            // la persona
     @JoinColumn(name = "mat_id_estudiante") // Nombre de la columna que representa la relación
     private Estudiante estudiante; // Relación con la entidad Persona
 
@@ -76,7 +78,8 @@ public class Matricula {
 
     @Override
     public String toString() {
-        return "Matricula [id=" + id + ", codigoMatricula=" + codigoMatricula + ", fechaMatricula=" + fechaMatricula + ", estado=" + estado + ", estudiante=" + estudiante
+        return "Matricula [id=" + id + ", codigoMatricula=" + codigoMatricula + ", fechaMatricula=" + fechaMatricula
+                + ", estado=" + estado
                 + "]";
     }
 
