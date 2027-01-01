@@ -1,16 +1,12 @@
 package ec.edu.uce.avanzada;
-
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.avanzada.application.ClienteService;
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PedidoService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Cliente;
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.model.Pedido;
+import ec.edu.uce.avanzada.application.MultaService;
+import ec.edu.uce.avanzada.application.VehiculoService;
+import ec.edu.uce.avanzada.domain.model.Multa;
+import ec.edu.uce.avanzada.domain.model.Vehiculo;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,13 +16,10 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    PersonaService personaService;
+    VehiculoService vehiculoService;
     @Inject
-    PasaporteService pasaporteService;
-    @Inject
-    ClienteService clienteService;
-    @Inject
-    PedidoService pedidoService;
+    MultaService multaService;
+    
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
     }
@@ -35,34 +28,30 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("Hello World!");
 
-        List<Pedido> pedidos = new ArrayList<>();
+        List<Multa> multas = new ArrayList<>();
 
-        Cliente c1 = new Cliente();
-        c1.setCedula("1777889900");
-        c1.setNombre("Camila");
-        c1.setPedidos(pedidos);
+        Vehiculo v1 = new Vehiculo();
+        v1.setPlaca("ABC-123");
+        v1.setMarca("Toyota");
+        v1.setModelo("Corolla");
+        v1.setMultas(multas);
 
-        Pedido p1 = new Pedido();
-        p1.setFecha(LocalDate.now());
-        p1.setNumero("P-001");
-        p1.setCliente(c1);
-        pedidos.add(p1);
+        Multa m1 = new Multa();
+        m1.setFecha(LocalDateTime.now());
+        m1.setMotivo("Exceso de velocidad");
+        m1.setValor(100.0);
+        m1.setVehiculo(v1);
+        multas.add(m1);
 
-        Pedido p2 = new Pedido();
-        p2.setFecha(LocalDate.now());
-        p2.setNumero("P-002");
-        p2.setCliente(c1);
-        pedidos.add(p2);
+        Multa m2 = new Multa();
+        m2.setFecha(LocalDateTime.now());
+        m2.setMotivo("Estacionamiento prohibido");
+        m2.setValor(200.0);
+        m2.setVehiculo(v1);
+        multas.add(m2);
 
-        Pedido p3 = new Pedido();
-        p3.setFecha(LocalDate.now());
-        p3.setNumero("P-003");
-        p3.setCliente(c1);
-        pedidos.add(p3);
-
-        clienteService.insertar(c1);
+        vehiculoService.insertar(v1);
      
-
         return 0;
     }
 
